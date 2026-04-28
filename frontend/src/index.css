@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #020b1a;
+    color: #e8f4fd;
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #020b1a; }
+  ::-webkit-scrollbar-thumb { background: #0a6fb0; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #0d8dd6; }
+
+  html:not(.dark) body {
+    background: #f0f7ff;
+    color: #0a2347;
+  }
+  html:not(.dark) ::-webkit-scrollbar-track { background: #e6f2ff; }
+}
+
+@layer components {
+  .glass-card {
+    @apply rounded-2xl backdrop-blur-sm border transition-all duration-300;
+    background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%);
+    border-color: rgba(5,53,99,0.4);
+  }
+  html:not(.dark) .glass-card {
+    background: rgba(255,255,255,0.8);
+    border-color: rgba(13,141,214,0.2);
+    box-shadow: 0 2px 16px rgba(13,141,214,0.08);
+    backdrop-filter: blur(12px);
+  }
+
+  .btn-primary {
+    @apply bg-water-500 hover:bg-water-400 text-white font-display font-semibold
+           px-6 py-3 rounded-xl transition-all duration-200
+           hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0;
+    box-shadow: 0 0 20px rgba(13,141,214,0.4);
+  }
+  html:not(.dark) .btn-primary {
+    @apply bg-water-600 hover:bg-water-500;
+  }
+
+  .btn-ghost {
+    @apply border font-body px-6 py-3 rounded-xl transition-all duration-200;
+    border-color: rgba(10,111,176,0.5);
+    color: #5eb8ef;
+  }
+  .btn-ghost:hover { border-color: #2fa3ea; color: white; background: rgba(2,24,60,0.3); }
+  html:not(.dark) .btn-ghost {
+    border-color: rgba(13,141,214,0.4);
+    color: #0a6fb0;
+  }
+  html:not(.dark) .btn-ghost:hover {
+    border-color: #0d8dd6;
+    color: #07528a;
+    background: rgba(13,141,214,0.08);
+  }
+
+  .input-field {
+    @apply w-full rounded-xl px-4 py-3 outline-none transition-all duration-200 font-body border;
+    background: #0a2347;
+    border-color: rgba(5,53,99,0.5);
+    color: white;
+  }
+  .input-field::placeholder { color: #07528a; }
+  .input-field:focus { border-color: #0d8dd6; }
+  html:not(.dark) .input-field {
+    background: white;
+    border-color: rgba(13,141,214,0.3);
+    color: #0a2347;
+  }
+  html:not(.dark) .input-field::placeholder { color: #2fa3ea; }
+  html:not(.dark) .input-field:focus { border-color: #0d8dd6; }
+
+  .stat-card {
+    @apply glass-card p-5 flex flex-col gap-2;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 text-xs font-mono font-bold
+           px-2.5 py-1 rounded-full uppercase tracking-wider;
+  }
+  .badge-safe   { @apply badge bg-safe-500/20   text-safe-400   border border-safe-500/30;   }
+  .badge-warn   { @apply badge bg-warn-500/20   text-warn-400   border border-warn-500/30;   }
+  .badge-danger { @apply badge bg-danger-500/20 text-danger-400 border border-danger-500/30; }
+
+  html:not(.dark) .badge-safe   { color: #059669; }
+  html:not(.dark) .badge-warn   { color: #d97706; }
+  html:not(.dark) .badge-danger { color: #dc2626; }
+}
+
+/* Water drop animation */
+.water-drop { animation: dropPulse 2s ease-in-out infinite; }
+@keyframes dropPulse {
+  0%, 100% { filter: drop-shadow(0 0 8px  rgba(13,141,214,0.5)); }
+  50%       { filter: drop-shadow(0 0 20px rgba(13,141,214,0.9)); }
+}
+
+/* Background */
+.wave-bg {
+  position: relative;
+  overflow: hidden;
+  transition: background 0.4s ease;
+}
+html.dark .wave-bg  { background: linear-gradient(180deg, #020b1a 0%, #051530 60%, #0a2347 100%); }
+html:not(.dark) .wave-bg { background: linear-gradient(180deg, #f0f7ff 0%, #e6f2ff 60%, #daeeff 100%); }
+
+.wave-bg::before {
+  content: '';
+  position: fixed;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  pointer-events: none;
+  z-index: 0;
+}
+html.dark .wave-bg::before {
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(13,141,214,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 80%, rgba(5,21,48,0.8)    0%, transparent 50%);
+}
+html:not(.dark) .wave-bg::before {
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(13,141,214,0.07) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 80%, rgba(200,230,255,0.4) 0%, transparent 50%);
+}
